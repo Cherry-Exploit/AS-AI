@@ -7,7 +7,10 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.FIREBASE_MISSING_CHAT_NOTICE
 import com.example.R
+import com.example.isFirebaseConfigured
+import com.example.isFirebaseNotInitializedError
 import com.example.data.ai.AstraOpusAiEngine
 import com.example.data.ai.FileInspector
 import com.example.data.ai.FusionStreamEvent
@@ -534,7 +537,11 @@ class ChatViewModel(
                     preview = trimmedPrompt.ifBlank { doc?.displayName ?: "Gambar terlampir" }
                 )
 
-                if (isNewConversation && trimmedPrompt.isNotBlank()) {
+                if (isNewConversation && trimmedPrompt.isNotBlank() &&
+                    !uiState.value.preferences.offlineModeOnly &&
+                    NetworkMonitor.isOnline(appContext) &&
+                    isFirebaseConfigured(appContext)
+                ) {
                     launch {
                         val generatedTitle = aiEngine.suggestTitle(trimmedPrompt)
                         if (!generatedTitle.isNullOrBlank()) {
@@ -705,11 +712,17 @@ class ChatViewModel(
         )
 
         val isOnline = NetworkMonitor.isOnline(appContext)
-        if (prefs.offlineModeOnly || !isOnline) {
-            val offlineReply = OfflineUtilityEngine.handleOfflineChat(
+        val firebaseReady = isFirebaseConfigured(appContext)
+        if (prefs.offlineModeOnly || !isOnline || !firebaseReady) {
+            val rawOfflineReply = OfflineUtilityEngine.handleOfflineChat(
                 prompt = prompt,
                 attachmentSummary = document?.textContent.orEmpty()
             )
+            val offlineReply = if (!firebaseReady && isOnline && !prefs.offlineModeOnly) {
+                FIREBASE_MISSING_CHAT_NOTICE + rawOfflineReply
+            } else {
+                rawOfflineReply
+            }
             val elapsed = (SystemClock.elapsedRealtime() - startMs).coerceAtLeast(50L)
             chatRepository.saveMessage(
                 conversationId = conversationId,
@@ -820,12 +833,18 @@ class ChatViewModel(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (NetworkMonitor.isNetworkFailure(e)) {
-                Log.w(TAG, "Network unavailable; falling back to local offline utility engine", e)
-                val offlineReply = OfflineUtilityEngine.handleOfflineChat(
+            val firebaseMissing = isFirebaseNotInitializedError(e)
+            if (NetworkMonitor.isNetworkFailure(e) || firebaseMissing) {
+                Log.w(TAG, "Cloud AI unavailable; falling back to local offline utility engine", e)
+                val rawOfflineReply = OfflineUtilityEngine.handleOfflineChat(
                     prompt = prompt,
                     attachmentSummary = document?.textContent.orEmpty()
                 )
+                val offlineReply = if (firebaseMissing) {
+                    FIREBASE_MISSING_CHAT_NOTICE + rawOfflineReply
+                } else {
+                    rawOfflineReply
+                }
                 val elapsed = (SystemClock.elapsedRealtime() - startMs).coerceAtLeast(100L)
                 chatRepository.saveMessage(
                     conversationId = conversationId,

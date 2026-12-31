@@ -7,7 +7,11 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.FIREBASE_MISSING_CHAT_NOTICE
+import com.example.FIREBASE_MISSING_CLOUD_MSG
 import com.example.R
+import com.example.isFirebaseConfigured
+import com.example.isFirebaseNotInitializedError
 import com.example.data.ai.ArchiveEngine
 import com.example.data.ai.ArchiveFormat
 import com.example.data.ai.AstraOpusAiEngine
@@ -158,6 +162,14 @@ class StudioViewModel(
             _status.value = ImageGenStatus.Loading
             var inputBitmap: android.graphics.Bitmap? = null
             try {
+                if (!isFirebaseConfigured(appContext)) {
+                    _status.value = ImageGenStatus.Error(FIREBASE_MISSING_CLOUD_MSG)
+                    return@launch
+                }
+                if (!NetworkMonitor.isOnline(appContext)) {
+                    _status.value = ImageGenStatus.Error("Mode offline: Pembuatan Gambar AI memerlukan koneksi internet.")
+                    return@launch
+                }
                 inputBitmap = ImageUtils.loadBitmapFromUri(appContext, refUri)
                 val resultBitmap = aiEngine.generateOrEditImage(
                     prompt = text,
@@ -188,7 +200,11 @@ class StudioViewModel(
             } catch (e: Exception) {
                 Log.e(TAG, "Image generation failed", e)
                 _status.value = ImageGenStatus.Error(
-                    e.localizedMessage ?: "Gagal membuat gambar. Pastikan fitur gambar AI aktif di proyek Firebase."
+                    if (isFirebaseNotInitializedError(e)) {
+                        FIREBASE_MISSING_CLOUD_MSG
+                    } else {
+                        e.localizedMessage ?: "Gagal membuat gambar. Pastikan fitur gambar AI aktif di proyek Firebase."
+                    }
                 )
             } finally {
                 inputBitmap?.recycle()
@@ -516,6 +532,14 @@ class StudioViewModel(
         val state = _toolsState.value
         val inspection = state.modInspection ?: return
         if (state.isRunning) return
+        if (!isFirebaseConfigured(appContext)) {
+            _toolsState.update {
+                it.copy(
+                    errorMessage = "$FIREBASE_MISSING_CLOUD_MSG Sementara itu, tab Gabung File / Pack, Ubah Versi Mod (Patch Instan), dan Konversi Arsip Instan tetap bisa dipakai 100% offline."
+                )
+            }
+            return
+        }
         if (!NetworkMonitor.isOnline(appContext)) {
             _toolsState.update {
                 it.copy(
@@ -597,7 +621,11 @@ Aturan Wajib:
                 _toolsState.update {
                     it.copy(
                         isRunning = false,
-                        errorMessage = e.localizedMessage ?: "Gagal mengonversi mod."
+                        errorMessage = if (isFirebaseNotInitializedError(e)) {
+                            "$FIREBASE_MISSING_CLOUD_MSG Gunakan fitur lokal yang tetap berjalan 100% offline."
+                        } else {
+                            e.localizedMessage ?: "Gagal mengonversi mod."
+                        }
                     )
                 }
             }
@@ -647,6 +675,14 @@ Aturan Wajib:
         val state = _toolsState.value
         val inspection = state.modInspection ?: return
         if (state.isRunning) return
+        if (!isFirebaseConfigured(appContext)) {
+            _toolsState.update {
+                it.copy(
+                    errorMessage = "$FIREBASE_MISSING_CLOUD_MSG Tekan tombol \"Patch Versi Instan (Offline)\" di atas yang berjalan 100% lokal di perangkat."
+                )
+            }
+            return
+        }
         if (!NetworkMonitor.isOnline(appContext)) {
             _toolsState.update {
                 it.copy(
@@ -702,7 +738,11 @@ Tugasmu:
                 _toolsState.update {
                     it.copy(
                         isRunning = false,
-                        errorMessage = e.localizedMessage ?: "Gagal menganalisis kompatibilitas versi mod."
+                        errorMessage = if (isFirebaseNotInitializedError(e)) {
+                            "$FIREBASE_MISSING_CLOUD_MSG Tekan \"Patch Versi Instan (Offline)\" untuk patch lokal."
+                        } else {
+                            e.localizedMessage ?: "Gagal menganalisis kompatibilitas versi mod."
+                        }
                     )
                 }
             }
@@ -820,18 +860,16 @@ Tugasmu:
             }
 
             try {
-                if (!NetworkMonitor.isOnline(appContext)) {
-                    if (tool == ToolType.QUIZ) {
-                        _toolsState.update {
-                            it.copy(
-                                isRunning = false,
-                                outputText = OfflineUtilityEngine.handleOfflineTool(tool, state.secondaryOption, input)
-                            )
-                        }
+                val isOnline = NetworkMonitor.isOnline(appContext)
+                val firebaseReady = isFirebaseConfigured(appContext)
+                if (!isOnline || !firebaseReady) {
+                    val offlineOut = OfflineUtilityEngine.handleOfflineTool(tool, state.secondaryOption, input)
+                    val finalOut = if (!firebaseReady && isOnline) {
+                        FIREBASE_MISSING_CHAT_NOTICE + offlineOut
                     } else {
-                        val offlineOut = OfflineUtilityEngine.handleOfflineTool(tool, state.secondaryOption, input)
-                        _toolsState.update { it.copy(isRunning = false, outputText = offlineOut) }
+                        offlineOut
                     }
+                    _toolsState.update { it.copy(isRunning = false, outputText = finalOut) }
                     return@launch
                 }
 
@@ -861,9 +899,15 @@ Tugasmu:
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (NetworkMonitor.isNetworkFailure(e)) {
+                val firebaseMissing = isFirebaseNotInitializedError(e)
+                if (NetworkMonitor.isNetworkFailure(e) || firebaseMissing) {
                     val offlineOut = OfflineUtilityEngine.handleOfflineTool(tool, state.secondaryOption, input)
-                    _toolsState.update { it.copy(isRunning = false, outputText = offlineOut, errorMessage = null) }
+                    val finalOut = if (firebaseMissing) {
+                        FIREBASE_MISSING_CHAT_NOTICE + offlineOut
+                    } else {
+                        offlineOut
+                    }
+                    _toolsState.update { it.copy(isRunning = false, outputText = finalOut, errorMessage = null) }
                 } else {
                     Log.e(TAG, "Tool execution failed", e)
                     _toolsState.update {

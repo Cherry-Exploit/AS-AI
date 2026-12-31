@@ -15,10 +15,49 @@ private const val DEBUG_STORE_PREFIX = "com.google.firebase.appcheck.debug.store
 private const val DEBUG_SECRET_KEY = "com.google.firebase.appcheck.debug.DEBUG_SECRET"
 private const val RECAPTCHA_SITE_KEY_RES = "recaptcha_site_key"
 
+const val FIREBASE_MISSING_CHAT_NOTICE =
+    "ℹ️ **Konfigurasi Firebase belum terpasang di APK ini** (file `google-services.json` tidak ikut ter-build). " +
+        "Permintaanmu otomatis dialihkan ke **Mode Offline (Lokal)**. " +
+        "Untuk mengaktifkan AI Cloud, tambahkan secret `GOOGLE_SERVICES_JSON` di GitHub Actions lalu build ulang APK.\n\n"
+
+const val FIREBASE_MISSING_CLOUD_MSG =
+    "Fitur AI Cloud membutuhkan konfigurasi Firebase (`google-services.json`) di dalam APK. " +
+        "Tambahkan secret `GOOGLE_SERVICES_JSON` di GitHub Actions lalu build ulang APK, atau gunakan fitur lokal yang tetap berjalan 100% offline."
+
+fun isFirebaseConfigured(context: Context): Boolean {
+    return try {
+        if (FirebaseApp.getApps(context).isNotEmpty()) return true
+        val appIdRes = context.resources.getIdentifier(
+            "google_app_id",
+            "string",
+            context.packageName
+        )
+        if (appIdRes == 0) return false
+        val appId = context.getString(appIdRes)
+        if (appId.isBlank()) return false
+        FirebaseApp.initializeApp(context) != null
+    } catch (e: Exception) {
+        Log.w(TAG, "Firebase is not configured in this build.", e)
+        false
+    }
+}
+
+fun isFirebaseNotInitializedError(throwable: Throwable): Boolean {
+    val combined = generateSequence(throwable) { it.cause }
+        .take(6)
+        .mapNotNull { it.message }
+        .joinToString(" ")
+        .lowercase()
+    return "firebaseapp is not initialized" in combined ||
+        "default firebaseapp" in combined ||
+        "firebaseapp.initializeapp" in combined
+}
+
 fun configureAppCheck(context: Context, intent: Intent?) {
     try {
-        if (FirebaseApp.getApps(context).isEmpty()) {
-            FirebaseApp.initializeApp(context)
+        if (!isFirebaseConfigured(context)) {
+            Log.w(TAG, "Skipping App Check: google-services.json is not bundled in this APK build.")
+            return
         }
 
         if (BuildConfig.DEBUG) {

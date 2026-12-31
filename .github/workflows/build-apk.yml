@@ -48,12 +48,40 @@ jobs:
           sdkmanager "platforms;android-37.0" "build-tools;37.0.0" || \
             echo "::notice::SDK 37.0 package will be auto-resolved by Android Gradle Plugin."
 
-      - name: Set up Gradle
+      - name: Detect Gradle runner
+        id: gradle_runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f "./gradlew" ] && [ -f "gradle/wrapper/gradle-wrapper.jar" ]; then
+            sed -i 's/\r$//' ./gradlew
+            chmod +x ./gradlew
+            echo "cmd=./gradlew" >> "$GITHUB_OUTPUT"
+            echo "has_wrapper=true" >> "$GITHUB_OUTPUT"
+            echo "Using repository Gradle wrapper."
+          else
+            VER="9.3.1"
+            if [ -f "gradle/wrapper/gradle-wrapper.properties" ]; then
+              PARSED=$(sed -n 's|.*gradle-\([0-9][0-9.]*\)-.*\.zip|\1|p' gradle/wrapper/gradle-wrapper.properties | head -n1)
+              if [ -n "$PARSED" ]; then
+                VER="$PARSED"
+              fi
+            fi
+            echo "cmd=gradle" >> "$GITHUB_OUTPUT"
+            echo "has_wrapper=false" >> "$GITHUB_OUTPUT"
+            echo "version=$VER" >> "$GITHUB_OUTPUT"
+            echo "::notice::gradlew not found in repository; using Gradle $VER via setup-gradle."
+          fi
+
+      - name: Set up Gradle (repository wrapper)
+        if: steps.gradle_runner.outputs.has_wrapper == 'true'
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Ensure Gradle wrapper is executable
-        shell: bash
-        run: chmod +x ./gradlew
+      - name: Set up Gradle (installed version fallback)
+        if: steps.gradle_runner.outputs.has_wrapper == 'false'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ steps.gradle_runner.outputs.version }}
 
       - name: Prepare debug signing keystore
         shell: bash
@@ -98,15 +126,15 @@ jobs:
 
       - name: Run unit tests
         shell: bash
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        run: ${{ steps.gradle_runner.outputs.cmd }} :app:testDebugUnitTest --stacktrace
 
       - name: Run Android Lint
         shell: bash
-        run: ./gradlew :app:lintDebug --stacktrace
+        run: ${{ steps.gradle_runner.outputs.cmd }} :app:lintDebug --stacktrace
 
       - name: Build Debug APK
         shell: bash
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: ${{ steps.gradle_runner.outputs.cmd }} :app:assembleDebug --stacktrace
 
       - name: Stage and verify Debug APK
         shell: bash
@@ -157,7 +185,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$KEYSTORE_PATH"
-          ./gradlew :app:assembleRelease --stacktrace
+          ${{ steps.gradle_runner.outputs.cmd }} :app:assembleRelease --stacktrace
           APK_PATH="app/build/outputs/apk/release/app-release.apk"
           if [ ! -s "$APK_PATH" ]; then
             echo "::error::Expected release APK was not produced at $APK_PATH"

@@ -1,0 +1,6 @@
+{
+  "name": "AstraOpus AI",
+  "description": "Asisten AI hybrid cerdas yang menggabungkan penalaran analitis presisi tinggi, pemrograman mendalam, serta analisis kreatif strategis dalam satu ruang kerja interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

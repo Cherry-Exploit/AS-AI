@@ -1,0 +1,242 @@
+<resources>
+    <string name="app_name">AstraOpus AI</string>
+    <string name="brand_title">AstraOpus</string>
+    <string name="brand_badge">FUSION</string>
+    <string name="cd_open_drawer">Buka riwayat percakapan</string>
+    <string name="cd_new_chat">Obrolan baru</string>
+    <string name="cd_open_settings">Buka pengaturan mesin AI</string>
+    <string name="cd_remove_image">Hapus lampiran gambar</string>
+    <string name="cd_send_message">Kirim pesan</string>
+    <string name="cd_stop_generation">Hentikan respons</string>
+    <string name="cd_copy_message">Salin pesan</string>
+    <string name="cd_copy_code">Salin kode</string>
+    <string name="cd_share_message">Bagikan respons</string>
+    <string name="cd_regenerate_message">Buat ulang respons</string>
+    <string name="cd_delete_chat">Hapus percakapan</string>
+    <string name="cd_hero_artwork">Ilustrasi inti fusi AstraOpus AI</string>
+    <string name="cd_attached_preview">Pratinjau gambar terlampir</string>
+    <string name="cd_toggle_reasoning">Tampilkan atau sembunyikan penalaran Astra dan Opus</string>
+    <string name="cd_close_dialog">Tutup</string>
+
+    <string name="mode_fusion">Fusion</string>
+    <string name="mode_fusion_full">Astra × Opus Fusion</string>
+    <string name="mode_fusion_desc">Dua perspektif paralel (analitis &amp; strategis) disintesis jadi satu jawaban utuh.</string>
+    <string name="mode_astra">Astra</string>
+    <string name="mode_astra_full">Astra Analitis</string>
+    <string name="mode_astra_desc">Presisi tinggi untuk kode, matematika, arsitektur sistem, dan logika tajam.</string>
+    <string name="mode_opus">Opus</string>
+    <string name="mode_opus_full">Opus Strategis</string>
+    <string name="mode_opus_desc">Kedalaman berpikir untuk strategi, narasi kreatif, nuansa, dan sintesis ide.</string>
+
+    <string name="composer_placeholder">Tanyakan apa saja ke AstraOpus…</string>
+    <string name="composer_placeholder_astra">Minta analisis, kode, atau solusi teknis…</string>
+    <string name="composer_placeholder_opus">Minta strategi, ide kreatif, atau tulisan…</string>
+    <string name="welcome_title">Dua Kecerdasan.\nSatu Jawaban Tajam.</string>
+    <string name="welcome_subtitle">Gabungkan presisi analitis Astra dengan kedalaman strategis Opus dalam setiap percakapan.</string>
+    <string name="starter_section_title">Mulai Cepat</string>
+
+    <string name="reasoning_header">Penalaran Astra × Opus + Verifikasi</string>
+    <string name="reasoning_astra_title">Analisis Astra</string>
+    <string name="reasoning_opus_title">Perspektif Opus</string>
+    <string name="reasoning_audit_title">Audit Silang &amp; Verifikasi</string>
+    <string name="reasoning_stage_analyzing">Menganalisis logika &amp; struktur…</string>
+    <string name="reasoning_stage_strategizing">Merumuskan strategi &amp; nuansa…</string>
+    <string name="reasoning_stage_auditing">Memeriksa celah logika &amp; akurasi…</string>
+    <string name="reasoning_stage_synthesizing">Menyintesis jawaban final terverifikasi…</string>
+    <string name="reasoning_stage_thinking">Menyusun respons…</string>
+
+    <string name="settings_focus_label">Fokus Spesialisasi</string>
+    <string name="focus_auto">Otomatis</string>
+    <string name="focus_coding">Kode &amp; Sistem</string>
+    <string name="focus_math_logic">Matematika</string>
+    <string name="focus_strategy">Strategi</string>
+    <string name="focus_creative">Kreatif</string>
+
+    <string name="drawer_new_chat">Obrolan Baru</string>
+    <string name="drawer_search_hint">Cari riwayat percakapan…</string>
+    <string name="drawer_empty_history">Belum ada percakapan tersimpan.</string>
+    <string name="drawer_no_search_match">Tidak ada percakapan yang cocok.</string>
+    <string name="drawer_settings">Pengaturan &amp; Mesin AI</string>
+    <string name="drawer_delete_title">Hapus percakapan?</string>
+    <string name="drawer_delete_body">Riwayat pesan pada percakapan ini akan dihapus dari perangkat Anda.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_copied">Tersalin ke papan klip</string>
+    <string name="action_code_copied">Kode disalin</string>
+    <string name="settings_title">Pengaturan Mesin</string>
+    <string name="settings_depth_label">Kedalaman Penalaran</string>
+    <string name="depth_fast">Kilat (Instan)</string>
+    <string name="depth_fast_desc">Respons super cepat satu tahap (streaming instan) untuk obrolan harian.</string>
+    <string name="depth_balanced">Seimbang</string>
+    <string name="depth_balanced_desc">Penalaran tajam dengan kualitas tinggi untuk tugas kompleks &amp; kode.</string>
+    <string name="depth_deep">Mendalam (Maksimal)</string>
+    <string name="depth_deep_desc">Pipeline 3-tahap: analisis paralel Astra &amp; Opus, audit silang, lalu sintesis utuh.</string>
+    <string name="settings_default_mode_label">Mode Default Obrolan Baru</string>
+    <string name="settings_show_reasoning">Buka otomatis panel penalaran Fusion</string>
+    <string name="settings_theme_label">Tampilan Tema</string>
+    <string name="theme_dark">Obsidian</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_system">Sistem</string>
+    <string name="settings_about_title">Arsitektur Transparan</string>
+    <string name="settings_about_body">AstraOpus AI menggunakan mesin cloud Gemini melalui Firebase AI Logic dengan pipeline 3-tahap (analisis paralel Astra &amp; Opus, audit silang untuk mengoreksi celah logika/halusinasi, lalu sintesis final). Bukan salinan bobot model proprietary pihak ketiga.</string>
+
+    <string name="error_empty_response">Model mengembalikan respons kosong. Silakan coba lagi.</string>
+    <string name="error_timeout">Waktu respons habis. Periksa koneksi internet Anda dan coba lagi.</string>
+    <string name="error_image_load">Gagal memuat gambar yang dipilih.</string>
+    <string name="error_app_check">Verifikasi keamanan App Check belum siap atau ditolak (HTTP 403).</string>
+
+    <string name="nav_chat">Obrolan</string>
+    <string name="nav_image">Gambar</string>
+    <string name="nav_tools">Alat</string>
+
+    <string name="cd_voice_input">Input suara</string>
+    <string name="cd_read_aloud">Bacakan jawaban</string>
+    <string name="cd_stop_reading">Hentikan suara</string>
+    <string name="cd_attach_menu">Lampirkan foto, kamera, atau dokumen</string>
+    <string name="cd_save_image">Simpan gambar ke galeri</string>
+    <string name="cd_delete_image">Hapus gambar</string>
+    <string name="cd_edit_prompt">Edit dan kirim ulang pesan</string>
+
+    <string name="attach_gallery">Galeri Foto</string>
+    <string name="attach_camera">Ambil Foto Kamera</string>
+    <string name="attach_generate_image">Buat Gambar AI</string>
+    <string name="error_camera_permission">Izin kamera ditolak. Aktifkan izin kamera untuk memotret langsung.</string>
+    <string name="error_speech_unavailable">Layanan dikte suara tidak tersedia di perangkat ini.</string>
+    <string name="error_file_load">Gagal membaca file yang dipilih atau ukuran melebihi batas (12 MB).</string>
+    <string name="error_tts_unavailable">Mesin suara (Text-to-Speech) tidak tersedia di perangkat ini.</string>
+    <string name="edit_prompt_title">Edit Pesan</string>
+    <string name="action_save_resend">Kirim Ulang</string>
+
+    <string name="studio_title">Studio Gambar AI</string>
+    <string name="studio_subtitle">Buat visual orisinal atau edit foto dari instruksi teks secara langsung.</string>
+    <string name="studio_prompt_hint">Deskripsikan gambar yang ingin dibuat atau perubahan pada foto…</string>
+    <string name="studio_ratio_label">Rasio Aspek</string>
+    <string name="studio_ref_photo">Foto Referensi (Edit)</string>
+    <string name="studio_btn_generate">Buat Gambar</string>
+    <string name="studio_btn_edit">Edit Foto</string>
+    <string name="studio_loading">Menyintesis gambar (biasanya 30–60 detik)…</string>
+    <string name="studio_history_title">Hasil Gambar Tersimpan</string>
+    <string name="studio_empty_history">Gambar yang Anda buat akan muncul di sini.</string>
+    <string name="studio_saved_gallery">Gambar berhasil disimpan ke Galeri</string>
+    <string name="studio_save_failed">Gagal menyimpan gambar ke Galeri.</string>
+
+    <string name="tools_title">Pusat Alat AI</string>
+    <string name="tools_subtitle">Jalankan tugas spesifik dalam satu klik—mulai dari ringkasan, terjemahan, kode, hingga kuis interaktif.</string>
+    <string name="tool_summarize">Ringkas Cepat</string>
+    <string name="tool_summarize_desc">Ubah teks panjang jadi poin inti, ringkasan eksekutif, atau bahasa sederhana.</string>
+    <string name="tool_translate">Penerjemah Pro</string>
+    <string name="tool_translate_desc">Terjemahkan akurat lintas bahasa dengan pilihan gaya formal, santai, atau akademis.</string>
+    <string name="tool_code">Studio Kode</string>
+    <string name="tool_code_desc">Buat, debug, review, refactor, atau jelaskan kode berbagai bahasa pemrograman.</string>
+    <string name="tool_compare">Riset &amp; Bandingkan</string>
+    <string name="tool_compare_desc">Analisis dua opsi atau lebih lengkap dengan tabel, skor, dan rekomendasi.</string>
+    <string name="tool_writer">Penulis &amp; Email</string>
+    <string name="tool_writer_desc">Tulis email rapi, artikel, caption, naskah, atau lamaran kerja berkelas.</string>
+    <string name="tool_quiz">Kuis Interaktif</string>
+    <string name="tool_quiz_desc">Buat kuis pilihan ganda otomatis yang bisa langsung Anda jawab dan nilai.</string>
+    <string name="tool_brainstorm">Ide &amp; Bisnis</string>
+    <string name="tool_brainstorm_desc">Rencana eksekusi 30-60-90 hari, SWOT, validasi ide, dan strategi konten.</string>
+    <string name="tool_doc_qa">Tanya File / PDF</string>
+    <string name="tool_doc_qa_desc">Unggah PDF, kode, atau catatan teks lalu tanyakan isinya di ruang obrolan.</string>
+
+    <string name="tool_run">Jalankan Sekarang</string>
+    <string name="tool_open_in_chat">Lanjutkan di Obrolan</string>
+    <string name="tool_input_hint">Masukkan teks, topik, kode, atau kebutuhan Anda…</string>
+    <string name="quiz_check_answer">Periksa Jawaban</string>
+    <string name="quiz_score_label">Skor Anda: %1$d / %2$d</string>
+    <string name="quiz_reset">Ulangi Kuis</string>
+    <string name="quiz_correct">Benar!</string>
+    <string name="quiz_wrong">Kurang tepat</string>
+    <string name="quiz_generate_btn">Buat Kuis</string>
+    <string name="quiz_topic_hint">Contoh: Sejarah Nusantara, Struktur Data, Bahasa Inggris Grammar…</string>
+
+    <string name="nav_plugins">Plugin</string>
+    <string name="attach_any_file">Semua File / Arsip (maks 1 GB)</string>
+    <string name="chip_web_search">Cari Web</string>
+    <string name="chip_auto_fix">Auto-Fix</string>
+    <string name="chip_plugins_count">%1$d Plugin</string>
+    <string name="stage_auto_fixing">Memeriksa &amp; memperbaiki error kode…</string>
+    <string name="timer_seconds_format">%1$.1f dtk</string>
+
+    <string name="settings_web_search">Pencarian Web Otomatis</string>
+    <string name="settings_web_search_desc">Aktifkan penelusuran web Google saat menjawab pertanyaan terkini.</string>
+    <string name="settings_auto_fix">Auto-Fix Error Kode &amp; JSON</string>
+    <string name="settings_auto_fix_desc">Periksa otomatis sintaks kode/JSON buatan AI lalu perbaiki bila ada error.</string>
+
+    <string name="copy_card_label">TEKS SIAP SALIN</string>
+    <string name="copy_card_btn">Salin Teks</string>
+    <string name="copy_card_done">Tersalin</string>
+    <string name="file_card_label">FILE SIAP UNDUH</string>
+    <string name="file_card_save">Simpan</string>
+    <string name="file_card_share">Bagikan</string>
+    <string name="file_card_fix">Cek &amp; Fix</string>
+    <string name="file_saved_toast">File tersimpan di %1$s</string>
+    <string name="file_save_failed_toast">Gagal menyimpan file: %1$s</string>
+
+    <string name="plugins_title">Studio Plugin</string>
+    <string name="plugins_subtitle">Aktifkan spesialisasi atau buat instruksi plugin kustom agar AstraOpus selalu mengikuti gaya &amp; alur kerja Anda.</string>
+    <string name="plugins_active_badge">%1$d aktif</string>
+    <string name="plugin_create">Buat Plugin</string>
+    <string name="plugin_create_title">Buat Plugin Baru</string>
+    <string name="plugin_edit_title">Edit Plugin Kustom</string>
+    <string name="plugin_delete_title">Hapus plugin?</string>
+    <string name="plugin_delete_body">Plugin kustom \"%1$s\" akan dihapus dari perangkat Anda.</string>
+    <string name="plugin_name_hint">Nama plugin (contoh: Roblox Luau Master)</string>
+    <string name="plugin_desc_hint">Deskripsi singkat</string>
+    <string name="plugin_category_hint">Kategori (contoh: Game • Roblox)</string>
+    <string name="plugin_instruction_hint">Instruksi wajib untuk AI (gaya, format file, aturan teknis)…</string>
+    <string name="plugin_save">Simpan Plugin</string>
+    <string name="plugin_built_in_tag">Bawaan</string>
+    <string name="plugin_custom_tag">Kustom</string>
+    <string name="plugin_empty">Belum ada plugin kustom. Tekan Buat Plugin untuk menambahkan instruksi khusus Anda.</string>
+    <string name="cd_edit_plugin">Edit plugin</string>
+    <string name="cd_delete_plugin">Hapus plugin</string>
+
+    <string name="tool_mc_bedrock">Minecraft Bedrock</string>
+    <string name="tool_mc_bedrock_desc">Add-on, manifest.json UUID v4, Script API @minecraft/server, entity &amp; .mcfunction.</string>
+    <string name="tool_mc_java">Minecraft Java</string>
+    <string name="tool_mc_java_desc">Plugin Paper/Spigot (Java 21), plugin.yml, command, listener &amp; Datapack.</string>
+
+    <string name="tool_mod_converter">Konverter File &amp; Mod</string>
+    <string name="tool_mod_converter_desc">Ubah mod .jar Java ke .mcaddon Bedrock (atau sebaliknya), serta konversi .zip ↔ .7z ↔ .tar.gz.</string>
+
+    <string name="pack_share_btn">Bagikan</string>
+    <string name="pack_saved_toast">Arsip tersimpan di %1$s</string>
+    <string name="pack_failed_toast">Gagal membuat arsip: %1$s</string>
+    <string name="converter_pick_mod">Pilih File Mod / Arsip (.jar, .mcaddon, .zip, .7z)</string>
+    <string name="converter_mode_mod">Port Mod Minecraft (AI)</string>
+    <string name="converter_mode_archive">Konversi Arsip Instan</string>
+    <string name="converter_run_port">Konversi &amp; Bungkus dengan AI</string>
+    <string name="converter_run_archive">Konversi Format Sekarang</string>
+    <string name="converter_target_label">Format Target</string>
+    <string name="converter_note_honest">Catatan: Tekstur PNG asli, resep, dan metadata ikut dipindahkan otomatis. Logika bytecode Java kompleks di-porting ke Script API @minecraft/server oleh AI — uji di Minecraft sebelum dipakai permanen.</string>
+
+    <string name="converter_mode_version">Ubah Versi Mod</string>
+    <string name="version_patch_target_label">Pilih Versi Target Minecraft</string>
+    <string name="version_patch_btn_instant">Patch Versi Instan (Offline)</string>
+    <string name="version_patch_btn_ai">Perbaiki API &amp; Error dengan AI</string>
+    <string name="version_patch_note_honest">Patch instan memperbarui manifest/pack_format/api-version, min_engine_version, serta nama folder datapack 1.21+ sambil menjaga seluruh aset PNG/suara asli. Jika mod Java (.jar) memakai bytecode API lama yang berubah drastis, jalankan tombol Perbaiki API dengan AI.</string>
+
+    <string name="pack_mcaddon_hero_title">Mod .mcaddon Siap Pasang</string>
+    <string name="pack_mcaddon_hero_sub">%1$d file sudah digabung otomatis (BP &amp; RP + UUID terhubung)</string>
+    <string name="pack_bundle_hero_title">Paket %1$s Siap Unduh</string>
+    <string name="pack_bundle_hero_sub">%1$d file otomatis digabung menjadi 1 arsip rapi</string>
+    <string name="pack_open_btn">Buka / Pasang</string>
+    <string name="pack_save_btn">Simpan</string>
+    <string name="pack_toggle_show_files">Lihat %1$d file satuan</string>
+    <string name="pack_toggle_hide_files">Sembunyikan file satuan</string>
+
+    <string name="converter_mode_merge">Gabung File / Pack</string>
+    <string name="merge_pick_btn">Pilih Banyak File / Pack (BP + RP)</string>
+    <string name="merge_add_more_btn">Tambah File Lain</string>
+    <string name="merge_output_name_label">Nama File Hasil</string>
+    <string name="merge_run_btn">Gabung Jadi 1 File</string>
+    <string name="merge_open_minecraft">Buka / Pasang di Minecraft</string>
+    <string name="merge_note_hint">Pilih 2+ file sekaligus—misalnya Behavior Pack (.mcpack/.zip) dan Resource Pack (.mcpack/.zip), atau beberapa file satuan. Aplikasi otomatis menggabungkan semuanya menjadi 1 file .mcaddon siap pasang dengan UUID terhubung.</string>
+
+    <string name="settings_offline_mode">Mode Offline Lokal</string>
+    <string name="settings_offline_mode_desc">Gunakan utilitas lokal 100% di perangkat (mod .mcaddon/.zip/.7z, patch versi, JSON fix, ringkas teks, kalkulator, UUID) tanpa internet. Cloud AI, Gambar AI &amp; Cari Web butuh internet.</string>
+    <string name="badge_offline_local">OFFLINE</string>
+</resources>

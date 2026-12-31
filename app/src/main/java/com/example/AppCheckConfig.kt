@@ -53,6 +53,22 @@ fun isFirebaseNotInitializedError(throwable: Throwable): Boolean {
         "firebaseapp.initializeapp" in combined
 }
 
+fun getAppCheckDebugToken(context: Context): String? {
+    if (!BuildConfig.DEBUG) return null
+    return try {
+        if (!isFirebaseConfigured(context)) return null
+        val persistenceKey = FirebaseApp.getInstance().persistenceKey
+        val prefs = context.getSharedPreferences(
+            "$DEBUG_STORE_PREFIX$persistenceKey",
+            Context.MODE_PRIVATE
+        )
+        prefs.getString(DEBUG_SECRET_KEY, null)?.takeIf { it.isNotBlank() }
+    } catch (e: Exception) {
+        Log.w(TAG, "Unable to read App Check debug token", e)
+        null
+    }
+}
+
 fun configureAppCheck(context: Context, intent: Intent?) {
     try {
         if (!isFirebaseConfigured(context)) {

@@ -81,11 +81,16 @@
     <string name="theme_system">Sistem</string>
     <string name="settings_about_title">Arsitektur Transparan</string>
     <string name="settings_about_body">AstraOpus AI menggunakan mesin cloud Gemini melalui Firebase AI Logic dengan pipeline 3-tahap (analisis paralel Astra &amp; Opus, audit silang untuk mengoreksi celah logika/halusinasi, lalu sintesis final). Bukan salinan bobot model proprietary pihak ketiga.</string>
+    <string name="app_check_debug_title">Token Debug App Check (Build Debug)</string>
+    <string name="app_check_debug_desc">Jika APK Debug dipasang di luar AI Studio dan muncul HTTP 403, salin token perangkat ini untuk didaftarkan pada App Check debug tokens.</string>
+    <string name="app_check_debug_pending">Token belum dibuat. Kirim 1 pesan chat dulu, lalu buka ulang Pengaturan.</string>
+    <string name="app_check_copy_token">Salin Token</string>
+    <string name="app_check_token_copied">Token debug App Check disalin.</string>
 
     <string name="error_empty_response">Model mengembalikan respons kosong. Silakan coba lagi.</string>
     <string name="error_timeout">Waktu respons habis. Periksa koneksi internet Anda dan coba lagi.</string>
     <string name="error_image_load">Gagal memuat gambar yang dipilih.</string>
-    <string name="error_app_check">Verifikasi keamanan App Check belum siap atau ditolak (HTTP 403).</string>
+    <string name="error_app_check">Verifikasi keamanan App Check ditolak (HTTP 403). Jika memakai APK Debug dari GitHub, buka Pengaturan → Token Debug App Check untuk menyalin token perangkat ini, atau gunakan Mode Offline (Lokal).</string>
 
     <string name="nav_chat">Obrolan</string>
     <string name="nav_image">Gambar</string>
